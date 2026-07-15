@@ -1,47 +1,16 @@
-# Actividad 1 - MLOps OpenRate
+# Actividad Integradora 1 - MLOps Open Rate
 
-## Integrantes
+## Descripción del proyecto
 
-1. Maria Beltran
-2. Martha Forero
+Este repositorio contiene el desarrollo de un mini flujo MLOps para la predicción de Open Rate, es decir, la probabilidad de que un usuario abra una notificación push.
 
-## Objetivo
+El objetivo principal del proyecto es construir un flujo reproducible, trazable y documentado, integrando herramientas como GitHub, Poetry, DVC y MLflow. El proyecto incluye la generación de un dataset mock, versionamiento de datos, entrenamiento de modelos de clasificación, seguimiento de experimentos y comparación de resultados.
 
-Desarrollar un proyecto MLOps para la predicción de apertura de campañas utilizando un conjunto de datos sintético, aplicando buenas prácticas de control de versiones, gestión de datos y seguimiento de experimentos.
+## Problema de negocio
 
-## Tecnologías utilizadas
+Una empresa de notificaciones digitales desea predecir si un usuario abrirá o no una notificación push. Para ello, se construyó un dataset simulado con variables relacionadas con el usuario, el tipo de campaña, el dispositivo, el horario de envío y el comportamiento histórico de apertura.
 
-* Python 3.13
-* Poetry
-* Git y GitHub
-* DVC
-* MLflow
-* Scikit-Learn
-* Pandas
+La variable objetivo del proyecto es:
 
-## Estructura del proyecto
-
-* data/: datos utilizados en el proyecto.
-* src/: scripts de generación de datos y entrenamiento.
-* models/: modelos generados.
-* outputs/: resultados y artefactos.
-* notebooks/: análisis exploratorios.
-
-## Ejecución
-
-Generar datos:
-
-python src/make_dataset.py
-
-Entrenar modelo:
-
-python src/train_model.py
-
-## Seguimiento de experimentos
-
-Los experimentos fueron registrados utilizando MLflow.
-
-## Control de datos
-
-Los datos fueron versionados mediante DVC.
-
+```text
+target_opened
