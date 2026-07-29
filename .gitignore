@@ -1,0 +1,21 @@
+# Entorno y archivos temporales de Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# MLflow local
+mlflow.db
+mlflow_old.db
+mlruns/
+mlruns_old/
+mlartifacts/
+
+# Archivos del sistema y editor
+.DS_Store
+Thumbs.db
+.vscode/
+
+# Datos procesados administrados por DVC
+data/processed/train.csv
+data/processed/test.csv

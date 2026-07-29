@@ -11,8 +11,85 @@ stages:
       hash: md5
       md5: 25c7ec3c30b4bbefa51845f2e81d0b33
       size: 2835
+    params:
+      params.yaml:
+        dataset:
+          n_samples: 5000
+          random_state: 42
     outs:
     - path: data/raw/openrate_mock.csv
       hash: md5
       md5: 4961408508cd866e6823daa2dce8c56e
       size: 296047
+  prepare:
+    cmd: poetry run python src/prepare.py
+    deps:
+    - path: data/raw/openrate_mock.csv
+      hash: md5
+      md5: 4961408508cd866e6823daa2dce8c56e
+      size: 296047
+    - path: params.yaml
+      hash: md5
+      md5: b18c0f0a1420acb4d819c6c89d68c513
+      size: 273
+    - path: src/prepare.py
+      hash: md5
+      md5: b607982f9572d670bef413e1a7c6e481
+      size: 3146
+    params:
+      params.yaml:
+        split:
+          test_size: 0.2
+          random_state: 42
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9517a6f0e3b2e34975f9c7417f3af962
+      size: 59606
+    - path: data/processed/train.csv
+      hash: md5
+      md5: b4806146d6e66f374803561912319eec
+      size: 236589
+  train:
+    cmd: poetry run python src/train.py
+    deps:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 9517a6f0e3b2e34975f9c7417f3af962
+      size: 59606
+    - path: data/processed/train.csv
+      hash: md5
+      md5: b4806146d6e66f374803561912319eec
+      size: 236589
+    - path: params.yaml
+      hash: md5
+      md5: b18c0f0a1420acb4d819c6c89d68c513
+      size: 273
+    - path: src/train.py
+      hash: md5
+      md5: 1ba486043ded47cf70d305f23bc30403
+      size: 7066
+    params:
+      params.yaml:
+        metrics:
+          primary_metric: f1_score
+        models:
+          logistic_regression:
+            max_iter: 1000
+          random_forest:
+            n_estimators: 100
+            max_depth: 8
+            random_state: 42
+    outs:
+    - path: models/best_model.joblib
+      hash: md5
+      md5: dd1449e3f0063aa6e1e0281d0a1e524a
+      size: 4721
+    - path: outputs/metrics.json
+      hash: md5
+      md5: 212eaddc4c54ab10b49e6f9f86089a77
+      size: 599
+    - path: outputs/model_comparison.csv
+      hash: md5
+      md5: ca4480ae88db751b2518001874308a99
+      size: 235
