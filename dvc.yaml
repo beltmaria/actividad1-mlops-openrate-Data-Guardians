@@ -2,7 +2,38 @@ stages:
   make_dataset:
     cmd: poetry run python src/make_dataset.py
     deps:
-    - params.yaml
-    - src/make_dataset.py
+      - src/make_dataset.py
+      - params.yaml
+    params:
+      - dataset
     outs:
-    - data/raw/openrate_mock.csv
+      - data/raw/openrate_mock.csv
+
+  prepare:
+    cmd: poetry run python src/prepare.py
+    deps:
+      - src/prepare.py
+      - data/raw/openrate_mock.csv
+      - params.yaml
+    params:
+      - split
+    outs:
+      - data/processed/train.csv
+      - data/processed/test.csv
+
+  train:
+    cmd: poetry run python src/train.py
+    deps:
+      - src/train.py
+      - data/processed/train.csv
+      - data/processed/test.csv
+      - params.yaml
+    params:
+      - models
+      - metrics
+    outs:
+      - models/best_model.joblib
+      - outputs/model_comparison.csv
+    metrics:
+      - outputs/metrics.json:
+          cache: false

@@ -1,3 +1,6 @@
+[tool.poetry]
+package-mode = false
+
 [project]
 name = "actividad1-mlops-openrate-data-guardians"
 version = "0.1.0"
@@ -22,3 +25,10 @@ dependencies = [
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[dependency-groups]
+dev = [
+    "dvc-gdrive (>=3.0.1,<4.0.0)",
+    "pyopenssl (>=23.2.0)",
+    "cryptography (>=42)"
+]
